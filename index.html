@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bineet Keshari | Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{
+  --bg:#050a0e;--bg2:#0a1520;--card:rgba(10,21,32,0.97);
+  --text:#e2e8f0;--text2:#94a3b8;--muted:#64748b;
+  --border:rgba(0,212,170,0.12);--border2:rgba(0,212,170,0.28);
+  --teal:#00d4aa;--teal2:#00a884;
+  --teal-dim:rgba(0,212,170,0.07);--teal-glow:rgba(0,212,170,0.15);
+  --blue:#38bdf8;--nav:rgba(5,10,14,0.88);
+  --tag-bg:rgba(0,212,170,0.08);--grid:rgba(0,212,170,0.03);
+  --shadow:0 24px 64px rgba(0,0,0,0.55);
+}
+[data-theme="light"]{
+  --bg:#f0f4f8;--bg2:#ffffff;--card:#ffffff;
+  --text:#1a2332;--text2:#4a5568;--muted:#94a3b8;
+  --border:rgba(0,130,100,0.15);--border2:rgba(0,130,100,0.32);
+  --teal:#007a5e;--teal2:#009970;
+  --teal-dim:rgba(0,130,100,0.07);--teal-glow:rgba(0,130,100,0.13);
+  --blue:#0369a1;--nav:rgba(240,244,248,0.92);
+  --tag-bg:rgba(0,130,100,0.07);--grid:rgba(0,130,100,0.04);
+  --shadow:0 24px 64px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none;transition:background .4s,color .4s;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;transition:background .4s;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--teal2);border-radius:2px;}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--teal);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s;}
+#curR{position:fixed;width:30px;height:30px;border:1px solid rgba(0,212,170,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .18s,height .18s,border-color .18s;}
+[data-theme="light"] #curR{border-color:rgba(0,120,90,.35);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;padding:0 3rem;display:flex;justify-content:space-between;align-items:center;background:var(--nav);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .4s,border-color .4s;}
+.logo{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--teal);letter-spacing:.1em;}
+.logo span{color:var(--muted);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);text-decoration:none;letter-spacing:.08em;transition:color .2s;padding-bottom:2px;border-bottom:1px solid transparent;}
+.nav-links a:hover,.nav-links a.active{color:var(--teal);border-bottom-color:var(--teal);}
+
+/* THEME TOGGLE */
+.ttog{width:50px;height:26px;border-radius:13px;background:var(--teal-dim);border:1px solid var(--border2);cursor:none;position:relative;display:flex;align-items:center;padding:3px;transition:border-color .3s;}
+.ttog:hover{border-color:var(--teal);}
+.tthumb{width:18px;height:18px;border-radius:50%;background:var(--teal);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:center;font-size:10px;}
+[data-theme="light"] .tthumb{transform:translateX(24px);}
+
+/* HERO */
+#home{min-height:100vh;display:flex;align-items:center;padding:80px 3rem 4rem;position:relative;z-index:1;}
+.hero-wrap{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:center;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--teal);letter-spacing:.18em;margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--teal);}
+h1.hname{font-size:clamp(3rem,6vw,5rem);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin-bottom:.75rem;}
+h1.hname .fn{color:var(--text);}
+h1.hname .ln{color:var(--teal);text-shadow:0 0 40px rgba(0,212,170,.2);}
+[data-theme="light"] h1.hname .ln{text-shadow:none;}
+.hsub{font-family:'JetBrains Mono',monospace;font-size:.88rem;color:var(--muted);margin-bottom:1.5rem;min-height:1.4rem;}
+.typed{color:var(--blue);}
+.cblink{display:inline-block;width:2px;height:1em;background:var(--blue);margin-left:2px;vertical-align:text-bottom;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hdesc{font-size:.95rem;line-height:1.85;color:var(--text2);max-width:460px;margin-bottom:2rem;}
+.ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+.btnp{padding:.72rem 1.65rem;background:var(--teal);color:#050a0e;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;border:none;border-radius:4px;text-decoration:none;cursor:none;transition:all .2s;letter-spacing:.06em;}
+.btnp:hover{filter:brightness(1.12);transform:translateY(-2px);}
+.btno{padding:.72rem 1.65rem;background:transparent;color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:500;border:1px solid var(--border2);border-radius:4px;text-decoration:none;cursor:none;transition:all .2s;letter-spacing:.06em;}
+.btno:hover{background:var(--teal-dim);border-color:var(--teal);}
+
+/* STAT CARDS */
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
+.scard:hover{border-color:var(--border2);transform:translateY(-3px);}
+.scard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);}
+.slabel{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem;}
+.sval{font-size:1.8rem;font-weight:800;color:var(--teal);line-height:1;}
+.ssub{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--muted);margin-top:.3rem;}
+.mbars{display:flex;align-items:flex-end;gap:3px;height:28px;margin-top:.7rem;}
+.mb{flex:1;background:var(--teal-dim);border:1px solid var(--teal-glow);border-radius:2px 2px 0 0;}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;margin-right:5px;animation:pdots 2s infinite;}
+@keyframes pdots{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
+
+/* SECTIONS */
+.sw{padding:6rem 3rem;max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.stag{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--teal);letter-spacing:.18em;margin-bottom:.5rem;}
+.stitle{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--text);}
+.sline{width:44px;height:2px;background:var(--teal);margin-top:.75rem;}
+.shead{margin-bottom:3rem;}
+
+/* ABOUT */
+.about-g{display:grid;grid-template-columns:300px 1fr;gap:3rem;align-items:start;}
+.acard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;position:sticky;top:80px;}
+.avi{width:70px;height:70px;border-radius:50%;border:2px solid var(--teal);background:var(--teal-dim);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;color:var(--teal);margin-bottom:1.25rem;}
+.an{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:3px;}
+.ar{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--teal);}
+.adiv{height:1px;background:var(--border);margin:1.25rem 0;}
+.arow{display:flex;gap:.75rem;margin-bottom:.7rem;align-items:flex-start;}
+.akey{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--muted);min-width:55px;padding-top:2px;}
+.aval{font-size:.82rem;color:var(--text2);line-height:1.5;}
+.socs{display:flex;gap:.55rem;margin-top:1.25rem;flex-wrap:wrap;}
+.soc{padding:.42rem .85rem;background:var(--teal-dim);border:1px solid var(--border);border-radius:4px;color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:.63rem;text-decoration:none;transition:all .2s;}
+.soc:hover{border-color:var(--teal);background:var(--teal-glow);}
+.acont p{font-size:.92rem;line-height:1.9;color:var(--text2);margin-bottom:1rem;}
+.avbadge{display:inline-flex;align-items:center;gap:.4rem;padding:.38rem .95rem;background:var(--teal-dim);border:1px solid var(--border2);border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--teal);margin-top:1rem;}
+
+/* SKILLS */
+.skills-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.skbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color .3s;}
+.skbox:hover{border-color:var(--border2);}
+.skhead{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--teal);letter-spacing:.1em;margin-bottom:1.25rem;display:flex;align-items:center;gap:.4rem;}
+.skhead::before{content:'//';color:var(--muted);}
+.ski{margin-bottom:.95rem;}
+.skrow{display:flex;justify-content:space-between;margin-bottom:.32rem;}
+.skn{font-size:.8rem;color:var(--text);}
+.skp{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--teal);}
+.sktrack{height:3px;background:var(--teal-dim);border-radius:2px;overflow:hidden;}
+.skfill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:2px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1);}
+
+/* PROJECTS */
+.pfilt{display:flex;gap:.6rem;margin-bottom:2rem;flex-wrap:wrap;}
+.fb{padding:.38rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--muted);cursor:none;transition:all .2s;}
+.fb:hover,.fb.active{background:var(--teal-dim);border-color:var(--teal);color:var(--teal);}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .3s;cursor:none;}
+.pcard:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:var(--shadow);}
+
+/* Banner */
+.pbanner{height:175px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.pb-covid{background:linear-gradient(135deg,#071a10 0%,#0d3322 60%,#051209 100%);}
+.pb-road{background:linear-gradient(135deg,#070f1a 0%,#0d2035 60%,#050c18 100%);}
+.pb-yt{background:linear-gradient(135deg,#1a0707 0%,#2d1010 60%,#180505 100%);}
+.pb-nf{background:linear-gradient(135deg,#1a0606 0%,#2e0808 60%,#180404 100%);}
+[data-theme="light"] .pb-covid{background:linear-gradient(135deg,#d1fae5,#a7f3d0);}
+[data-theme="light"] .pb-road{background:linear-gradient(135deg,#dbeafe,#bfdbfe);}
+[data-theme="light"] .pb-yt{background:linear-gradient(135deg,#fee2e2,#fecaca);}
+[data-theme="light"] .pb-nf{background:linear-gradient(135deg,#ffe4e6,#fecdd3);}
+.bicon{font-size:3.2rem;opacity:.55;position:relative;z-index:1;}
+.bchart{position:absolute;bottom:0;left:0;right:0;height:65px;display:flex;align-items:flex-end;padding:0 1rem;gap:4px;}
+.bc{border-radius:3px 3px 0 0;opacity:.22;flex:1;}
+.bc-t{background:var(--teal);}
+.bc-b{background:var(--blue);}
+.bc-r{background:#f87171;}
+.pbadge{position:absolute;top:12px;right:12px;padding:.22rem .6rem;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.07em;}
+.badge-t{background:rgba(0,212,170,.14);color:var(--teal);border:1px solid var(--border2);}
+.badge-p{background:rgba(56,189,248,.12);color:var(--blue);border:1px solid rgba(56,189,248,.2);}
+
+.pbody{padding:1.4rem;}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.7rem;}
+.ptitle{font-size:.98rem;font-weight:700;color:var(--text);}
+.plinks{display:flex;gap:.4rem;}
+.pl{padding:.28rem .65rem;border:1px solid var(--border);border-radius:3px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.58rem;text-decoration:none;transition:all .2s;}
+.pl:hover{color:var(--teal);border-color:var(--teal);}
+.pmrow{display:flex;gap:1rem;padding:.7rem;background:var(--teal-dim);border-radius:6px;margin-bottom:.9rem;border:1px solid var(--border);}
+.pm{text-align:center;flex:1;}
+.pmv{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;color:var(--teal);}
+.pml{font-size:.58rem;color:var(--muted);margin-top:2px;}
+.pdesc{font-size:.79rem;line-height:1.75;color:var(--text2);margin-bottom:.9rem;}
+.ptags{display:flex;gap:.4rem;flex-wrap:wrap;}
+.ptag{padding:.2rem .58rem;background:var(--tag-bg);border:1px solid var(--border);border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--teal);}
+.tooldot{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--muted);margin-top:.7rem;}
+.tooldot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block;}
+
+/* EDUCATION */
+.ecard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2.25rem;display:grid;grid-template-columns:100px 1fr;gap:2rem;align-items:start;}
+.etl{display:flex;flex-direction:column;align-items:center;gap:.5rem;}
+.eyr{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--teal);letter-spacing:.08em;text-align:center;line-height:1.6;}
+.eline{width:2px;flex:1;min-height:55px;background:linear-gradient(var(--teal),transparent);border-radius:2px;}
+.edeg{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.38rem;}
+.eschool{font-family:'JetBrains Mono',monospace;font-size:.77rem;color:var(--teal);margin-bottom:.5rem;}
+.ebranch{font-size:.84rem;color:var(--muted);margin-bottom:1.2rem;}
+.epills{display:flex;gap:.5rem;flex-wrap:wrap;}
+.epill{padding:.28rem .75rem;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.15);border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--blue);}
+.cbadge{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .85rem;background:var(--teal-dim);border:1px solid var(--border2);border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--teal);margin-bottom:1.2rem;}
+
+/* OPEN TO WORK */
+.osec{padding:2rem 3rem 4rem;max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.ocard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center;background-image:radial-gradient(ellipse at 50% 0%,var(--teal-glow),transparent 65%);}
+.otitle{font-size:1.7rem;font-weight:800;color:var(--text);margin-bottom:.75rem;}
+.odesc{font-size:.9rem;color:var(--text2);max-width:520px;margin:0 auto 2rem;line-height:1.8;}
+.octas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* CONTACT */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.ccon{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;display:flex;align-items:center;gap:1rem;text-decoration:none;transition:all .25s;}
+.ccon:hover{border-color:var(--border2);transform:translateX(5px);}
+.cicon{width:44px;height:44px;border-radius:8px;background:var(--teal-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:var(--teal);}
+.clabel{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:4px;letter-spacing:.08em;}
+.cval{font-size:.81rem;color:var(--text);word-break:break-all;}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem 3rem;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--muted);position:relative;z-index:1;}
+footer span{color:var(--teal);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);}
+.reveal.vis{opacity:1;transform:translateY(0);}
+
+/* PARTICLES */
+.pts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.pt{position:absolute;border-radius:50%;animation:pf linear infinite;opacity:0;}
+@keyframes pf{0%{transform:translateY(100vh);opacity:0;}10%{opacity:.5;}90%{opacity:.15;}100%{transform:translateY(-20px);opacity:0;}}
+
+@media(max-width:900px){
+  nav{padding:0 1.5rem;}
+  .nav-links{display:none;}
+  .hero-wrap,.about-g,.skills-g,.pgrid,.cgrid{grid-template-columns:1fr;}
+  .sw,.osec{padding:4rem 1.5rem;}
+  #home{padding:80px 1.5rem 3rem;}
+  .ecard{grid-template-columns:1fr;}
+  .acard{position:static;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+<div class="pts" id="pts"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span>// </span>BK<span>.analytics</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">home</a></li>
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <button class="ttog" id="tog" aria-label="Toggle theme">
+    <div class="tthumb" id="tthumb"><span id="ticon">🌙</span></div>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="position:relative;z-index:1;">
+  <div class="hero-wrap">
+    <div>
+      <div class="eyebrow">data analyst portfolio</div>
+      <h1 class="hname"><span class="fn">Bineet<br></span><span class="ln">Keshari</span></h1>
+      <div class="hsub">&gt;&nbsp;<span class="typed" id="typed"></span><span class="cblink"></span></div>
+      <p class="hdesc">Transforming raw data into meaningful insights. Passionate about patterns, data-driven decisions, and building interactive dashboards that tell compelling stories.</p>
+      <div class="ctas">
+        <a href="#projects" class="btnp">View Projects</a>
+        <a href="#contact" class="btno">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="scard">
+        <div class="slabel">Projects Built</div>
+        <div class="sval">4+</div>
+        <div class="ssub">Tableau Dashboards</div>
+        <div class="mbars"><div class="mb" style="height:35%"></div><div class="mb" style="height:55%"></div><div class="mb" style="height:45%"></div><div class="mb" style="height:75%"></div><div class="mb" style="height:100%"></div></div>
+      </div>
+      <div class="scard">
+        <div class="slabel">Views Analyzed</div>
+        <div class="sval">204B+</div>
+        <div class="ssub">Across datasets</div>
+        <div class="mbars"><div class="mb" style="height:25%"></div><div class="mb" style="height:50%"></div><div class="mb" style="height:70%"></div><div class="mb" style="height:60%"></div><div class="mb" style="height:100%"></div></div>
+      </div>
+      <div class="scard">
+        <div class="slabel">Tools Mastered</div>
+        <div class="sval">12+</div>
+        <div class="ssub">Languages & Platforms</div>
+        <div class="mbars"><div class="mb" style="height:50%"></div><div class="mb" style="height:80%"></div><div class="mb" style="height:65%"></div><div class="mb" style="height:90%"></div><div class="mb" style="height:100%"></div></div>
+      </div>
+      <div class="scard">
+        <div class="slabel">Status</div>
+        <div class="sval" style="font-size:1rem;margin-top:6px;line-height:1.3;">Open to<br>Internships</div>
+        <div class="ssub" style="margin-top:8px;display:flex;align-items:center;"><span class="pdot"></span>Available now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="position:relative;z-index:1;">
+  <div class="sw">
+    <div class="shead reveal">
+      <div class="stag">// 01 — about me</div>
+      <h2 class="stitle">Who I Am</h2>
+      <div class="sline"></div>
+    </div>
+    <div class="about-g">
+      <div class="acard reveal">
+        <div class="avi">BK</div>
+        <div class="an">Bineet Keshari</div>
+        <div class="ar">Aspiring Data Analyst</div>
+        <div class="adiv"></div>
+        <div class="arow"><span class="akey">university</span><span class="aval">Rishihood University (NST)</span></div>
+        <div class="arow"><span class="akey">degree</span><span class="aval">B.Tech CS & AI</span></div>
+        <div class="arow"><span class="akey">year</span><span class="aval">2nd Year · 2024–2028</span></div>
+        <div class="arow"><span class="akey">focus</span><span class="aval">Data Analytics & Visualization</span></div>
+        <div class="adiv"></div>
+        <div class="socs">
+          <a href="https://www.linkedin.com/in/bineet-keshari-799819323/" target="_blank" class="soc">LinkedIn</a>
+          <a href="https://github.com/BineetKeshari2005" target="_blank" class="soc">GitHub</a>
+          <a href="https://public.tableau.com/app/profile/bineet.keshari/vizzes" target="_blank" class="soc">Tableau</a>
+        </div>
+      </div>
+      <div class="acont reveal">
+        <p>I got into data analytics while working with datasets during my projects, where I realized how raw data can actually be transformed into meaningful insights. That's what got me hooked on understanding patterns and making data-driven decisions.</p>
+        <p>Since then, I've been working with tools like SQL, Excel, Tableau, and Python — focusing on data cleaning, analysis, and visualization. Most of my learning has come from working on real datasets where I've tried to solve practical problems and present insights in a clear, structured way.</p>
+        <p>I have a strong interest in data analytics and problem solving, and I've been actively developing my skills to turn complex data into actionable stories that anyone can understand. I'm currently pursuing my B.Tech in CS & AI from Rishihood University (Newton School of Technology).</p>
+        <div class="avbadge"><span class="pdot"></span>Currently open to internship opportunities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="position:relative;z-index:1;">
+  <div class="sw">
+    <div class="shead reveal">
+      <div class="stag">// 02 — skills</div>
+      <h2 class="stitle">Tech Stack</h2>
+      <div class="sline"></div>
+    </div>
+    <div class="skills-g">
+      <div class="skbox reveal">
+        <div class="skhead">Languages & Libraries</div>
+        <div class="ski"><div class="skrow"><span class="skn">Python</span><span class="skp">85%</span></div><div class="sktrack"><div class="skfill" data-w="85"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">SQL</span><span class="skp">88%</span></div><div class="sktrack"><div class="skfill" data-w="88"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Pandas</span><span class="skp">80%</span></div><div class="sktrack"><div class="skfill" data-w="80"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">NumPy</span><span class="skp">75%</span></div><div class="sktrack"><div class="skfill" data-w="75"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Matplotlib / Seaborn</span><span class="skp">78%</span></div><div class="sktrack"><div class="skfill" data-w="78"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Scikit-learn</span><span class="skp">65%</span></div><div class="sktrack"><div class="skfill" data-w="65"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">JavaScript</span><span class="skp">60%</span></div><div class="sktrack"><div class="skfill" data-w="60"></div></div></div>
+      </div>
+      <div class="skbox reveal">
+        <div class="skhead">Tools & Platforms</div>
+        <div class="ski"><div class="skrow"><span class="skn">Tableau</span><span class="skp">88%</span></div><div class="sktrack"><div class="skfill" data-w="88"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Excel</span><span class="skp">85%</span></div><div class="sktrack"><div class="skfill" data-w="85"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Power BI</span><span class="skp">72%</span></div><div class="sktrack"><div class="skfill" data-w="72"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">MySQL</span><span class="skp">80%</span></div><div class="sktrack"><div class="skfill" data-w="80"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Jupyter Notebook</span><span class="skp">85%</span></div><div class="sktrack"><div class="skfill" data-w="85"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">MongoDB</span><span class="skp">60%</span></div><div class="sktrack"><div class="skfill" data-w="60"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Google Sheets</span><span class="skp">82%</span></div><div class="sktrack"><div class="skfill" data-w="82"></div></div></div>
+      </div>
+      <div class="skbox reveal">
+        <div class="skhead">Concepts & Techniques</div>
+        <div class="ski"><div class="skrow"><span class="skn">Data Cleaning</span><span class="skp">90%</span></div><div class="sktrack"><div class="skfill" data-w="90"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">EDA</span><span class="skp">88%</span></div><div class="sktrack"><div class="skfill" data-w="88"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Data Visualization</span><span class="skp">87%</span></div><div class="sktrack"><div class="skfill" data-w="87"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Dashboard Building</span><span class="skp">85%</span></div><div class="sktrack"><div class="skfill" data-w="85"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Statistical Analysis</span><span class="skp">78%</span></div><div class="sktrack"><div class="skfill" data-w="78"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">Data Transformation</span><span class="skp">82%</span></div><div class="sktrack"><div class="skfill" data-w="82"></div></div></div>
+        <div class="ski"><div class="skrow"><span class="skn">ML Basics</span><span class="skp">65%</span></div><div class="sktrack"><div class="skfill" data-w="65"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="position:relative;z-index:1;">
+  <div class="sw">
+    <div class="shead reveal">
+      <div class="stag">// 03 — projects</div>
+      <h2 class="stitle">Case Studies</h2>
+      <div class="sline"></div>
+    </div>
+    <div class="pfilt reveal">
+      <button class="fb active" data-f="all">All</button>
+      <button class="fb" data-f="Tableau">Tableau</button>
+      <button class="fb" data-f="Public Health">Public Health</button>
+      <button class="fb" data-f="Entertainment">Entertainment</button>
+      <button class="fb" data-f="Road Safety">Road Safety</button>
+    </div>
+    <div class="pgrid" id="pgrid">
+
+      <!-- COVID -->
+      <div class="pcard reveal" data-tags="Tableau,Public Health">
+        <div class="pbanner pb-covid">
+          <div class="bicon">🦠</div>
+          <div class="bchart">
+            <div class="bc bc-t" style="height:40%"></div><div class="bc bc-t" style="height:70%"></div><div class="bc bc-t" style="height:55%"></div><div class="bc bc-t" style="height:90%"></div><div class="bc bc-t" style="height:75%"></div><div class="bc bc-t" style="height:60%"></div><div class="bc bc-t" style="height:100%"></div><div class="bc bc-t" style="height:80%"></div>
+          </div>
+          <span class="pbadge badge-t">Tableau</span>
+        </div>
+        <div class="pbody">
+          <div class="ptop">
+            <div class="ptitle">Covid-19 India Dashboard</div>
+            <div class="plinks">
+              <a href="https://github.com/BineetKeshari2005/covid-19-india-dashboard-tableau" target="_blank" class="pl">GitHub</a>
+              <a href="https://public.tableau.com/app/profile/bineet.keshari/viz/Covid-19inIndiaDashboard_17752791618000/Dashboard1" target="_blank" class="pl">Live →</a>
+            </div>
+          </div>
+          <div class="pmrow">
+            <div class="pm"><div class="pmv">36</div><div class="pml">States/UTs</div></div>
+            <div class="pm"><div class="pmv">6+</div><div class="pml">Dimensions</div></div>
+            <div class="pm"><div class="pmv">100%</div><div class="pml">Interactive</div></div>
+          </div>
+          <div class="pdesc">Interactive Tableau dashboard visualizing state-wise deaths, confirmed cases, recoveries, and testing data across all Indian states. Integrated age group distribution, gender breakdown, ICMR lab counts, and vaccine dose tracking into one comprehensive analytical platform.</div>
+          <div class="ptags"><span class="ptag">Tableau</span><span class="ptag">Kaggle</span><span class="ptag">Public Health</span><span class="ptag">Geospatial</span></div>
+          <div class="tooldot">Tableau · Kaggle Dataset</div>
+        </div>
+      </div>
+
+      <!-- ROAD -->
+      <div class="pcard reveal" data-tags="Tableau,Road Safety">
+        <div class="pbanner pb-road">
+          <div class="bicon">🚗</div>
+          <div class="bchart">
+            <div class="bc bc-b" style="height:60%"></div><div class="bc bc-b" style="height:45%"></div><div class="bc bc-b" style="height:80%"></div><div class="bc bc-b" style="height:55%"></div><div class="bc bc-b" style="height:100%"></div><div class="bc bc-b" style="height:70%"></div><div class="bc bc-b" style="height:85%"></div><div class="bc bc-b" style="height:65%"></div>
+          </div>
+          <span class="pbadge badge-t">Tableau</span>
+        </div>
+        <div class="pbody">
+          <div class="ptop">
+            <div class="ptitle">Road Accident Dashboard</div>
+            <div class="plinks">
+              <a href="https://github.com/BineetKeshari2005/Road-Accident-Dashboard" target="_blank" class="pl">GitHub</a>
+              <a href="https://public.tableau.com/app/profile/bineet.keshari/viz/RoadAccidentDashboard_17772264204900/Dashboard1" target="_blank" class="pl">Live →</a>
+            </div>
+          </div>
+          <div class="pmrow">
+            <div class="pm"><div class="pmv">182K+</div><div class="pml">Accidents</div></div>
+            <div class="pm"><div class="pmv">247K+</div><div class="pml">Casualties</div></div>
+            <div class="pm"><div class="pmv">2019–20</div><div class="pml">Period</div></div>
+          </div>
+          <div class="pdesc">Analyzed 182K+ accidents and 247K+ casualties across the UK with year-over-year comparisons and severity-based filtering. Includes breakdowns by vehicle type, weather conditions, road surface type, and geographic location mapping.</div>
+          <div class="ptags"><span class="ptag">Tableau</span><span class="ptag">Road Safety</span><span class="ptag">Geospatial</span><span class="ptag">YoY Analysis</span></div>
+          <div class="tooldot">Tableau · Kaggle Dataset</div>
+        </div>
+      </div>
+
+      <!-- YOUTUBE -->
+      <div class="pcard reveal" data-tags="Tableau,Entertainment">
+        <div class="pbanner pb-yt">
+          <div class="bicon">▶️</div>
+          <div class="bchart">
+            <div class="bc bc-r" style="height:50%"></div><div class="bc bc-r" style="height:75%"></div><div class="bc bc-r" style="height:60%"></div><div class="bc bc-r" style="height:90%"></div><div class="bc bc-r" style="height:100%"></div><div class="bc bc-r" style="height:80%"></div><div class="bc bc-r" style="height:70%"></div><div class="bc bc-r" style="height:85%"></div>
+          </div>
+          <span class="pbadge badge-t">Tableau</span>
+        </div>
+        <div class="pbody">
+          <div class="ptop">
+            <div class="ptitle">YouTube Attention & Influence Analytics</div>
+            <div class="plinks">
+              <a href="https://public.tableau.com/app/profile/bineet.keshari/viz/YouTube-WhatcreateAttention_17772082641130/Influence-Dashboard" target="_blank" class="pl">Live →</a>
+            </div>
+          </div>
+          <div class="pmrow">
+            <div class="pm"><div class="pmv">204B+</div><div class="pml">Views</div></div>
+            <div class="pm"><div class="pmv">78K+</div><div class="pml">Videos</div></div>
+            <div class="pm"><div class="pmv">4</div><div class="pml">Dashboards</div></div>
+          </div>
+          <div class="pdesc">Led a group project architecting a 4-dashboard YouTube Analytics Intelligence Suite in Tableau, dissecting 204B+ views across 78K+ videos. Designed insight layers covering publish-time optimization, virality scoring, engagement funnels, and country-level heatmaps.</div>
+          <div class="ptags"><span class="ptag">Tableau</span><span class="ptag">Engagement Analysis</span><span class="ptag">KPI</span><span class="ptag">Heatmaps</span></div>
+          <div class="tooldot">Tableau · Kaggle Dataset · Group Project</div>
+        </div>
+      </div>
+
+      <!-- NETFLIX -->
+      <div class="pcard reveal" data-tags="Tableau,Entertainment">
+        <div class="pbanner pb-nf">
+          <div class="bicon">🎬</div>
+          <div class="bchart">
+            <div class="bc bc-r" style="height:65%"></div><div class="bc bc-r" style="height:40%"></div><div class="bc bc-r" style="height:85%"></div><div class="bc bc-r" style="height:55%"></div><div class="bc bc-r" style="height:100%"></div><div class="bc bc-r" style="height:75%"></div><div class="bc bc-r" style="height:90%"></div><div class="bc bc-r" style="height:70%"></div>
+          </div>
+          <span class="pbadge badge-t">Tableau</span>
+        </div>
+        <div class="pbody">
+          <div class="ptop">
+            <div class="ptitle">Netflix Data Analysis Dashboard</div>
+            <div class="plinks">
+              <a href="https://github.com/BineetKeshari2005/netflix-data-analysis-tableau" target="_blank" class="pl">GitHub</a>
+              <a href="https://public.tableau.com/app/profile/bineet.keshari/viz/Netflix_Final_Dashboard/Dashboard1" target="_blank" class="pl">Live →</a>
+            </div>
+          </div>
+          <div class="pmrow">
+            <div class="pm"><div class="pmv">Genre</div><div class="pml">Distribution</div></div>
+            <div class="pm"><div class="pmv">Ratings</div><div class="pml">Analysis</div></div>
+            <div class="pm"><div class="pmv">Yearly</div><div class="pml">Trends</div></div>
+          </div>
+          <div class="pdesc">Analyzed Netflix content distribution by genre, ratings, and yearly trends to uncover patterns in content production and audience preferences. Explored how Netflix's content strategy evolved across different categories and regions over time.</div>
+          <div class="ptags"><span class="ptag">Tableau</span><span class="ptag">Content Analysis</span><span class="ptag">Trend Analysis</span><span class="ptag">Entertainment</span></div>
+          <div class="tooldot">Tableau · Kaggle Dataset</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="position:relative;z-index:1;">
+  <div class="sw">
+    <div class="shead reveal">
+      <div class="stag">// 04 — education</div>
+      <h2 class="stitle">Academic Background</h2>
+      <div class="sline"></div>
+    </div>
+    <div class="ecard reveal">
+      <div class="etl">
+        <div class="eyr">2024<br>↓<br>2028</div>
+        <div class="eline"></div>
+      </div>
+      <div>
+        <div class="cbadge"><span class="pdot"></span>Currently Enrolled · 2nd Year</div>
+        <div class="edeg">Bachelor of Technology in Computer Science & AI</div>
+        <div class="eschool">Rishihood University (Newton School of Technology)</div>
+        <div class="ebranch">Specialization: Computer Science & Artificial Intelligence</div>
+        <div class="epills">
+          <span class="epill">Data Analytics</span>
+          <span class="epill">Artificial Intelligence</span>
+          <span class="epill">Machine Learning</span>
+          <span class="epill">Database Systems</span>
+          <span class="epill">Python Programming</span>
+          <span class="epill">Statistics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN TO WORK -->
+<div class="osec">
+  <div class="ocard reveal">
+    <div class="cbadge" style="display:inline-flex;margin-bottom:1.25rem;"><span class="pdot"></span>Available for Opportunities</div>
+    <div class="otitle">Open to Internships & Projects</div>
+    <div class="odesc">I'm actively looking for data analyst internship opportunities where I can apply my skills in SQL, Python, Tableau, and data visualization to solve real-world problems. Let's build something meaningful together.</div>
+    <div class="octas">
+      <a href="mailto:bineet.keshari2024@nst.rishihood.edu.in" class="btnp">Hire Me</a>
+      <a href="https://www.linkedin.com/in/bineet-keshari-799819323/" target="_blank" class="btno">View LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="position:relative;z-index:1;">
+  <div class="sw">
+    <div class="shead reveal">
+      <div class="stag">// 05 — contact</div>
+      <h2 class="stitle">Get In Touch</h2>
+      <div class="sline"></div>
+    </div>
+    <div class="cgrid">
+      <a href="mailto:bineet.keshari2024@nst.rishihood.edu.in" class="ccon reveal">
+        <div class="cicon">✉</div>
+        <div><div class="clabel">EMAIL</div><div class="cval">bineet.keshari2024@nst.rishihood.edu.in</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/bineet-keshari-799819323/" target="_blank" class="ccon reveal">
+        <div class="cicon">in</div>
+        <div><div class="clabel">LINKEDIN</div><div class="cval">linkedin.com/in/bineet-keshari-799819323</div></div>
+      </a>
+      <a href="https://github.com/BineetKeshari2005" target="_blank" class="ccon reveal">
+        <div class="cicon">GH</div>
+        <div><div class="clabel">GITHUB</div><div class="cval">github.com/BineetKeshari2005</div></div>
+      </a>
+      <a href="https://public.tableau.com/app/profile/bineet.keshari/vizzes" target="_blank" class="ccon reveal">
+        <div class="cicon">📊</div>
+        <div><div class="clabel">TABLEAU PUBLIC</div><div class="cval">public.tableau.com/bineet.keshari</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by <span>Bineet Keshari</span> &nbsp;·&nbsp; © 2025 &nbsp;·&nbsp; <span>Data Analyst Portfolio</span></p>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animR);})();
+document.querySelectorAll('a,button,.pcard,.scard').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.5)';curR.style.width='46px';curR.style.height='46px';curR.style.borderColor='var(--teal)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';curR.style.width='30px';curR.style.height='30px';curR.style.borderColor='rgba(0,212,170,.35)';});
+});
+
+// Theme toggle
+const html=document.documentElement,tog=document.getElementById('tog'),ticon=document.getElementById('ticon');
+let dark=true;
+tog.addEventListener('click',()=>{dark=!dark;html.setAttribute('data-theme',dark?'dark':'light');ticon.textContent=dark?'🌙':'☀️';});
+
+// Particles
+const pc=document.getElementById('pts');
+for(let i=0;i<25;i++){
+  const p=document.createElement('div');p.className='pt';
+  p.style.cssText=`left:${Math.random()*100}%;width:${Math.random()*2+1}px;height:${Math.random()*2+1}px;background:${Math.random()>.5?'var(--teal)':'var(--blue)'};animation-duration:${Math.random()*20+12}s;animation-delay:${Math.random()*12}s;`;
+  pc.appendChild(p);
+}
+
+// Typing
+const roles=['Aspiring Data Analyst','Dashboard Developer','SQL & Python Enthusiast','Data Storyteller'];
+let ri=0,ci=0,del=false;
+const tel=document.getElementById('typed');
+function type(){
+  const c=roles[ri];
+  if(!del){tel.textContent=c.slice(0,++ci);if(ci===c.length){del=true;setTimeout(type,2000);return;}}
+  else{tel.textContent=c.slice(0,--ci);if(ci===0){del=false;ri=(ri+1)%roles.length;}}
+  setTimeout(type,del?45:95);
+}
+type();
+
+// Reveal
+const revEls=document.querySelectorAll('.reveal');
+const ro=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*70);});},{threshold:.08});
+revEls.forEach(el=>ro.observe(el));
+
+// Skill bars
+const fills=document.querySelectorAll('.skfill');
+const bo=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';bo.unobserve(e.target);}});},{threshold:.2});
+fills.forEach(b=>bo.observe(b));
+
+// Active nav
+const secs=['home','about','skills','projects','education','contact'];
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur2='home';
+  secs.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-120)cur2=id;});
+  navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur2));
+},{passive:true});
+
+// Project filter
+document.querySelectorAll('.fb').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.f;
+    document.querySelectorAll('.pcard').forEach(c=>{c.style.display=(f==='all'||c.dataset.tags.includes(f))?'block':'none';});
+  });
+});
+</script>
+</body>
+</html>
